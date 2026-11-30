@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Practice Health - Practice Patient Portal</title>
   <link rel="icon" href="data:,">
+  <!-- Inter + Montserrat, the fonts used by the clinic's online booking site.
+       If there's no internet, the page falls back to the computer's own fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -44,12 +49,46 @@
     <div class="user-area" id="user-area"></div>
   </header>
 
+  <!-- Clinic name and address strip, like the booking site's location header -->
+  <div class="clinic-header">
+    <div class="clinic-header__inner">
+      <p class="clinic-header__name">Practice Health Community Clinic</p>
+      <p class="clinic-header__address">123 Practice Street, Vancouver, BC (pretend address)</p>
+    </div>
+  </div>
+
   <!-- Three columns: menu, main content, practice guide -->
   <div class="layout" id="layout">
     <nav class="side-nav" id="side-nav" aria-label="Main menu" hidden></nav>
     <main class="main" id="main" tabindex="-1"></main>
     <aside class="guide" id="guide" aria-labelledby="guide-title"></aside>
   </div>
+
+  <!-- Clinic contact details and footer (all pretend) -->
+  <footer>
+    <div class="clinic-info">
+      <div class="clinic-info__inner">
+        <div>
+          <h2>Practice Health Community Clinic</h2>
+          <p>123 Practice Street<br>Vancouver, BC (pretend address)</p>
+        </div>
+        <div>
+          <h2>Clinic hours</h2>
+          <p>Monday to Friday: 9:30 am to 6:30 pm<br>Saturday: 9:30 am to 5:00 pm</p>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <p>Phone: 555-0100 (pretend number)<br>Email: hello@practice.example</p>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer">
+      <div class="site-footer__inner">
+        <p class="site-footer__name">Practice Health Patient Portal</p>
+        <p class="site-footer__note">A practice tool for health literacy workshops. Nothing here is real.</p>
+      </div>
+    </div>
+  </footer>
 
   <!-- Pop-up messages are announced to screen readers from here -->
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>

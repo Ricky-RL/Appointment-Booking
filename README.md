@@ -7,7 +7,7 @@ A pretend patient portal for health literacy workshops. Learners practice everyd
 1. Download or copy the folder. Keep `index.html`, `styles.css` and `app.js` together in the same folder.
 2. Double-click `index.html`. It opens in your web browser.
 
-That's it. You don't need to install anything, run a server, or be online.
+That's it. You don't need to install anything, run a server, or be online. (When online, it uses the Inter and Montserrat fonts; offline, it falls back to the computer's own fonts and works the same.)
 
 If double-clicking opens a text editor instead, right-click `index.html`, choose **Open With**, and pick a browser (Chrome, Edge, Firefox or Safari).
 

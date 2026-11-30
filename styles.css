@@ -1,21 +1,29 @@
 /* =========================================================
    Practice Health - practice patient portal styles
+   Theme: modelled on the Cortico online booking look used by
+   community health centres (navy text, bright blue actions,
+   Inter body text, Montserrat headings) with the Collingwood
+   Neighbourhood House yellow for the practice bar.
    ========================================================= */
 
 /* ---------- Design tokens ---------- */
 :root {
-  --bg: #f2f5f8;
+  --bg: #f8f8fa;
   --surface: #ffffff;
-  --text: #1d2b3a;
-  --heading: #12355b;
-  --muted: #566778;
-  --teal: #0a7285;
-  --teal-hover: #075766;
-  --teal-soft: #e4f3f5;
-  --border: #d5dde5;
-  --input-border: #8796a5;
-  --guide: #5a3fc0;
-  --guide-soft: #f5f2ff;
+  --text: #131d55;
+  --heading: #131d55;
+  --muted: #4f5680;
+  --primary: #4b54f6;
+  --primary-hover: #343cd6;
+  --primary-soft: #e6e9ff;
+  --border: #d3d7e0;
+  --input-border: #8a91b4;
+  --input-bg: #fafafd;
+  --navy: #131d55;
+  --navy-muted: #b0b4d4;
+  --guide: #3d6b7a;
+  --guide-soft: #f1f6f8;
+  --guide-line: #cfe0e6;
 
   --success-bg: #e8f5ec;
   --success-text: #1b5e33;
@@ -26,20 +34,25 @@
   --error-bg: #fdecec;
   --error-text: #a32020;
   --error-border: #c62828;
-  --info-bg: #e7f0fa;
-  --info-text: #134a7c;
-  --info-border: #2c6db3;
+  --info-bg: #eef0ff;
+  --info-text: #131d55;
+  --info-border: #4b54f6;
 
-  --practice-bg: #ffd666;
-  --practice-border: #b7860b;
-  --badge: #c62828;
+  --practice-bg: #ffee58;
+  --practice-border: #131d55;
+  --badge: #d23030;
 
-  --shadow: 0 1px 2px rgba(18, 53, 91, 0.08), 0 4px 14px rgba(18, 53, 91, 0.07);
-  --radius-card: 10px;
-  --radius-control: 8px;
-  --focus: 3px solid var(--teal);
+  --shadow: 0 1px 3px rgba(19, 29, 85, 0.08);
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --focus: 3px solid var(--primary);
 
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --page-max: 1440px;
+  /* Side padding that lines the header and practice bar up with the centred page */
+  --edge: max(1.5rem, calc((100% - var(--page-max)) / 2 + 1.5rem));
+
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Montserrat", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
 
 /* High contrast theme: pure black on white, solid borders, no shadows */
@@ -48,13 +61,17 @@ html.hc {
   --text: #000000;
   --heading: #000000;
   --muted: #1a1a1a;
-  --teal: #004a57;
-  --teal-hover: #002a32;
-  --teal-soft: #ffffff;
+  --primary: #004a57;
+  --primary-hover: #002a32;
+  --primary-soft: #ffffff;
   --border: #000000;
   --input-border: #000000;
-  --guide: #2e1a80;
+  --guide: #000000;
   --guide-soft: #ffffff;
+  --guide-line: #000000;
+  --input-bg: #ffffff;
+  --navy: #000000;
+  --navy-muted: #ffffff;
   --success-bg: #ffffff;
   --success-text: #0b3d1e;
   --success-border: #0b3d1e;
@@ -72,7 +89,7 @@ html.hc {
   --focus: 4px solid #000000;
 }
 
-/* ---------- Base and text sizes (18px / 21px / 24px) ---------- */
+/* ---------- Base and text sizes (17px / 19px / 21px; larger on TVs, see end) ---------- */
 *,
 *::before,
 *::after {
@@ -80,15 +97,17 @@ html.hc {
 }
 
 html {
-  font-size: 112.5%;
+  font-size: 106.25%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 html.text-large {
-  font-size: 131.25%;
+  font-size: 118.75%;
 }
 
 html.text-xlarge {
-  font-size: 150%;
+  font-size: 131.25%;
 }
 
 body {
@@ -97,28 +116,39 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: 1rem;
-  line-height: 1.55;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Footer sits at the bottom of the window on short pages */
+body > .layout {
+  flex: 1 0 auto;
+  width: 100%;
 }
 
 h1,
 h2,
 h3 {
   color: var(--heading);
+  font-family: var(--font-heading);
   font-weight: 600;
   line-height: 1.25;
   margin: 0 0 0.6rem;
 }
 
 h1 {
-  font-size: 1.75rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
 }
 
 h2 {
-  font-size: 1.35rem;
+  font-size: 1.2rem;
 }
 
 h3 {
-  font-size: 1.12rem;
+  font-size: 1.05rem;
 }
 
 p {
@@ -126,12 +156,12 @@ p {
 }
 
 a {
-  color: var(--teal);
+  color: var(--primary);
   text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--teal-hover);
+  color: var(--primary-hover);
 }
 
 /* One clear focus ring everywhere */
@@ -215,11 +245,12 @@ main:focus {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  padding: 0.5rem 1.5rem;
+  gap: 0.4rem 1.5rem;
+  padding: 0.35rem var(--edge);
   background: var(--practice-bg);
-  border-bottom: 3px solid var(--practice-border);
-  color: #1d2b3a;
+  font-size: 0.88rem;
+  border-bottom: 2px solid var(--practice-border);
+  color: #131d55;
 }
 
 .practice-bar__label {
@@ -233,7 +264,7 @@ main:focus {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
+  gap: 0.4rem 0.75rem;
 }
 
 .size-group {
@@ -249,24 +280,28 @@ main:focus {
 }
 
 .tool-button {
-  min-height: 44px;
-  padding: 0.35rem 0.85rem;
-  border: 2px solid #1d2b3a;
+  min-height: 36px;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid #131d55;
   border-radius: var(--radius-control);
   background: #ffffff;
-  color: #1d2b3a;
+  color: #131d55;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
 }
 
+html.hc .tool-button {
+  border-width: 2px;
+}
+
 .tool-button:hover {
-  background: #fff8e1;
+  background: #fffbd6;
 }
 
 .tool-button[aria-pressed="true"] {
-  background: #1d2b3a;
+  background: #131d55;
   color: #ffffff;
 }
 
@@ -275,7 +310,7 @@ main:focus {
 }
 
 .practice-bar :focus-visible {
-  outline-color: #1d2b3a;
+  outline-color: #131d55;
 }
 
 /* ---------- App header ---------- */
@@ -285,9 +320,8 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
-  padding: 0.85rem 1.5rem;
+  padding: 0.75rem var(--edge);
   background: var(--surface);
-  border-top: 6px solid var(--teal);
   border-bottom: 1px solid var(--border);
 }
 
@@ -301,18 +335,18 @@ main:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 12px;
-  background: var(--teal);
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 6px;
+  background: var(--navy);
 }
 
 .brand__mark svg {
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 1.4rem;
+  height: 1.4rem;
   fill: none;
   stroke: #ffffff;
-  stroke-width: 3.5;
+  stroke-width: 3;
   stroke-linecap: round;
 }
 
@@ -324,13 +358,14 @@ main:focus {
 
 .brand__name {
   color: var(--heading);
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
 }
 
 .brand__sub {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
 }
 
 .user-area {
@@ -343,18 +378,18 @@ main:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 2.2rem;
+  height: 2.2rem;
   border-radius: 50%;
-  background: var(--teal);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.95rem;
+  background: var(--primary-soft);
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 0.8rem;
   flex: none;
 }
 
 .user-area__name {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* ---------- Three-column layout ---------- */
@@ -363,7 +398,7 @@ main:focus {
   grid-template-columns: 250px minmax(0, 1fr) 330px;
   gap: 1.5rem;
   align-items: start;
-  max-width: 1440px;
+  max-width: var(--page-max);
   margin: 0 auto;
   padding: 1.5rem;
 }
@@ -381,8 +416,8 @@ main:focus {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow);
-  padding: 0.5rem 0;
+  padding: 0.4rem 0;
+  overflow: hidden;
 }
 
 .side-nav ul {
@@ -394,29 +429,34 @@ main:focus {
 .nav-link {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  min-height: 48px;
-  padding: 0.6rem 1rem 0.6rem 1.1rem;
-  border-left: 5px solid transparent;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem 0.5rem 1rem;
+  border-left: 3px solid transparent;
   color: var(--text);
   text-decoration: none;
+  font-size: 0.95rem;
   font-weight: 500;
 }
 
 .nav-link:hover {
-  background: var(--teal-soft);
-  color: var(--teal-hover);
+  background: #f3f4f8;
+  color: var(--heading);
 }
 
 .nav-link .icon {
-  color: var(--teal);
+  color: var(--muted);
 }
 
 .nav-link[aria-current] {
-  border-left-color: var(--teal);
-  background: var(--teal-soft);
-  color: var(--heading);
-  font-weight: 700;
+  border-left-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  font-weight: 600;
+}
+
+.nav-link[aria-current] .icon {
+  color: var(--primary);
 }
 
 html.hc .nav-link[aria-current] {
@@ -432,14 +472,14 @@ html.hc .nav-link[aria-current] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 1.6rem;
-  height: 1.6rem;
+  min-width: 1.3rem;
+  height: 1.3rem;
   margin-left: auto;
-  padding: 0 0.45rem;
+  padding: 0 0.4rem;
   border-radius: 999px;
   background: var(--badge);
   color: #ffffff;
-  font-size: 0.85rem;
+  font-size: 0.72rem;
   font-weight: 700;
 }
 
@@ -449,7 +489,7 @@ html.hc .nav-link[aria-current] {
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow);
-  padding: 1.5rem;
+  padding: 1.35rem 1.5rem;
   margin-bottom: 1.25rem;
 }
 
@@ -470,6 +510,10 @@ html.hc .card {
   margin-bottom: 0;
 }
 
+.btn-row + h2 {
+  margin-top: 1.75rem;
+}
+
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -488,45 +532,48 @@ html.hc .card {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.55rem 1.2rem;
-  border: 2px solid transparent;
+  gap: 0.45rem;
+  min-height: 42px;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
   font: inherit;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
   font-weight: 600;
   line-height: 1.3;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
   text-decoration: none;
   text-align: center;
   cursor: pointer;
 }
 
 .btn--primary {
-  background: var(--teal);
-  border-color: var(--teal);
+  background: var(--primary);
+  border-color: var(--primary);
   color: #ffffff;
 }
 
 .btn--primary:hover {
-  background: var(--teal-hover);
-  border-color: var(--teal-hover);
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
   color: #ffffff;
 }
 
 .btn--secondary {
   background: var(--surface);
-  border-color: var(--teal);
-  color: var(--teal);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .btn--secondary:hover {
-  background: var(--teal-soft);
-  color: var(--teal-hover);
+  background: var(--primary-soft);
+  color: var(--primary-hover);
 }
 
 .btn--plain {
   background: transparent;
-  color: var(--teal);
+  color: var(--primary);
   text-decoration: underline;
   padding-left: 0.4rem;
   padding-right: 0.4rem;
@@ -550,7 +597,8 @@ html.hc .card {
 }
 
 .btn--guide:hover {
-  background: #452d9c;
+  background: #2c4f5b;
+  border-color: #2c4f5b;
 }
 
 .btn--light {
@@ -560,7 +608,11 @@ html.hc .card {
 }
 
 .btn--light:hover {
-  background: var(--teal-soft);
+  background: var(--primary-soft);
+}
+
+html.hc .btn {
+  border-width: 2px;
 }
 
 .btn[disabled] {
@@ -584,7 +636,8 @@ html.hc .card {
 .field > label,
 .label {
   display: block;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
@@ -603,13 +656,22 @@ textarea {
   display: block;
   width: 100%;
   max-width: 32rem;
-  min-height: 48px;
-  padding: 0.55rem 0.75rem;
-  border: 2px solid var(--input-border);
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-control);
-  background: var(--surface);
+  background: var(--input-bg);
   color: var(--text);
   font: inherit;
+}
+
+html.hc input[type="text"],
+html.hc input[type="password"],
+html.hc input[type="email"],
+html.hc input:not([type]),
+html.hc select,
+html.hc textarea {
+  border-width: 2px;
 }
 
 textarea {
@@ -620,9 +682,10 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  outline: 3px solid var(--teal);
-  outline-offset: 1px;
-  border-color: var(--teal);
+  outline: 2px solid var(--primary);
+  outline-offset: 0;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(75, 84, 246, 0.18);
 }
 
 html.hc input:focus,
@@ -697,19 +760,84 @@ legend {
   gap: 0.75rem;
   min-height: 48px;
   padding: 0.75rem 1rem;
-  border: 2px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: var(--surface);
+  box-shadow: var(--shadow);
   cursor: pointer;
 }
 
+html.hc .choice {
+  border-width: 2px;
+}
+
 .choice:hover {
-  border-color: var(--teal);
+  border-color: var(--primary);
 }
 
 .choice:has(input:checked) {
-  border-color: var(--teal);
-  background: var(--teal-soft);
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+/* Time slots: Cortico-style buttons, outlined blue, filled when picked */
+.choices--slots {
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+}
+
+.choices--slots .choice {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--primary);
+  box-shadow: none;
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-align: center;
+}
+
+.choices--slots .choice__text {
+  align-items: center;
+}
+
+.choices--slots .choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.choices--slots .choice:hover {
+  background: var(--primary-soft);
+}
+
+.choices--slots .choice:has(input:checked) {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.choices--slots .choice:has(input:checked) .choice__text strong::before {
+  content: "\2713\00a0";
+}
+
+.choices--slots .choice.is-taken,
+.choices--slots .choice.is-taken:hover {
+  border-color: var(--border);
+  background: #eef0f3;
+  color: var(--muted);
+}
+
+html.hc .choices--slots .choice {
+  border: 2px solid #000000;
+  color: #000000;
+}
+
+html.hc .choices--slots .choice:has(input:checked) {
+  background: #000000;
+  color: #ffffff;
 }
 
 .choice:has(input:focus-visible) {
@@ -722,7 +850,7 @@ legend {
   height: 1.3rem;
   margin: 0.15rem 0 0;
   flex: none;
-  accent-color: var(--teal);
+  accent-color: var(--primary);
 }
 
 .choice__text {
@@ -740,7 +868,7 @@ legend {
 }
 
 .choice.is-taken {
-  background: #eef1f4;
+  background: #eef0f3;
   border-style: dashed;
   color: var(--muted);
   cursor: not-allowed;
@@ -768,6 +896,14 @@ html.hc .choice.is-taken {
   margin-bottom: 1rem;
 }
 
+.day-group > legend {
+  width: 100%;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-heading);
+  color: var(--heading);
+}
+
 .day-group h3 {
   font-size: 1rem;
   margin-bottom: 0.5rem;
@@ -781,7 +917,7 @@ html.hc .choice.is-taken {
   padding: 1rem 1.15rem;
   margin-bottom: 1.25rem;
   border: 1px solid;
-  border-left-width: 6px;
+  border-left-width: 4px;
   border-radius: var(--radius-control);
 }
 
@@ -863,9 +999,9 @@ html.hc .choice.is-taken {
   min-height: 25rem;
   margin: 0 auto;
   padding: 2.2rem 0.75rem 2rem;
-  border: 12px solid #1d2b3a;
+  border: 12px solid #131d55;
   border-radius: 2.2rem;
-  background: #f7f9fb;
+  background: #f8f8fa;
 }
 
 .phone::before {
@@ -877,7 +1013,7 @@ html.hc .choice.is-taken {
   height: 0.55rem;
   transform: translateX(-50%);
   border-radius: 999px;
-  background: #1d2b3a;
+  background: #131d55;
 }
 
 .phone::after {
@@ -916,8 +1052,8 @@ html.hc .choice.is-taken {
   margin-bottom: 0.6rem;
   padding: 0.65rem 0.8rem;
   border-radius: 1rem 1rem 1rem 0.25rem;
-  background: #e3e8ee;
-  color: #1d2b3a;
+  background: #e8ebff;
+  color: #131d55;
   font-size: 0.85rem;
   line-height: 1.4;
   animation: pop-in 0.35s ease-out;
@@ -933,7 +1069,7 @@ html.hc .choice.is-taken {
 
 .sms__time {
   display: block;
-  color: #566778;
+  color: #585f87;
   font-size: 0.72rem;
 }
 
@@ -954,7 +1090,7 @@ html.hc .sms {
 
 .email__head {
   padding: 0.75rem 1rem;
-  background: var(--teal-soft);
+  background: var(--primary-soft);
   border-bottom: 1px solid var(--border);
 }
 
@@ -1000,8 +1136,12 @@ html.hc .sms {
 
 .steps__count {
   margin: 0 0 0.5rem;
-  color: var(--teal);
-  font-weight: 700;
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .steps__bar {
@@ -1014,14 +1154,14 @@ html.hc .sms {
 
 .steps__bar li {
   flex: 1;
-  height: 0.5rem;
+  height: 0.35rem;
   border-radius: 999px;
   background: var(--border);
 }
 
 .steps__bar li.is-done,
 .steps__bar li[aria-current] {
-  background: var(--teal);
+  background: var(--primary);
 }
 
 html.hc .steps__bar li {
@@ -1058,12 +1198,16 @@ html.hc .steps__bar li[aria-current] {
   align-items: center;
   justify-content: space-between;
   gap: 1rem 1.5rem;
-  padding: 1.4rem 1.6rem;
+  padding: 1.25rem 1.5rem;
   margin-bottom: 1.5rem;
   border-radius: var(--radius-card);
-  background: var(--teal);
+  background: var(--navy);
   color: #ffffff;
   box-shadow: var(--shadow);
+}
+
+html.hc .banner {
+  background: #000000;
 }
 
 .banner h2 {
@@ -1076,31 +1220,34 @@ html.hc .steps__bar li[aria-current] {
 }
 
 .banner__label {
+  color: var(--navy-muted);
   display: flex;
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 0.35rem !important;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.85rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .home-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 0.9rem;
+  row-gap: 0.15rem;
   height: 100%;
-  padding: 1.25rem;
+  padding: 1.1rem 1.2rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
@@ -1114,7 +1261,7 @@ html.hc .home-card {
 }
 
 .home-card:hover {
-  border-color: var(--teal);
+  border-color: var(--primary);
   color: var(--text);
 }
 
@@ -1122,12 +1269,15 @@ html.hc .home-card {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  margin-bottom: 0.4rem;
-  border-radius: 50%;
-  background: var(--teal-soft);
-  color: var(--teal);
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.home-card > .home-card__icon {
+  grid-row: 1 / span 3;
 }
 
 html.hc .home-card__icon {
@@ -1135,13 +1285,14 @@ html.hc .home-card__icon {
 }
 
 .home-card__icon .icon {
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .home-card__title {
   color: var(--heading);
-  font-size: 1.12rem;
+  font-family: var(--font-heading);
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: underline;
   text-decoration-color: transparent;
@@ -1153,14 +1304,15 @@ html.hc .home-card__icon {
 
 .home-card__note {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .home-card__status {
-  margin-top: auto;
-  color: var(--teal);
+  align-self: end;
+  margin-top: 0.35rem;
+  color: var(--primary-hover);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
 }
 
 /* ---------- Lists (appointments, results, messages) ---------- */
@@ -1194,10 +1346,12 @@ html.hc .home-card__icon {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 4.5rem;
-  padding: 0.5rem;
+  width: 3.75rem;
+  padding: 0.4rem 0.4rem 0.45rem;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
   border-radius: var(--radius-control);
-  background: var(--teal-soft);
+  background: var(--surface);
   color: var(--heading);
   line-height: 1.15;
   flex: none;
@@ -1208,14 +1362,17 @@ html.hc .date-block {
 }
 
 .date-block__month {
-  font-size: 0.85rem;
+  color: var(--primary-hover);
+  font-size: 0.72rem;
   font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .date-block__day {
-  font-size: 1.6rem;
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 600;
 }
 
 .appt__body {
@@ -1261,7 +1418,7 @@ html.hc .row-link {
 }
 
 .row-link:hover {
-  border-color: var(--teal);
+  border-color: var(--primary);
   color: var(--text);
 }
 
@@ -1323,10 +1480,11 @@ html.hc .row-link {
   padding: 0.5rem 1.25rem;
   margin-bottom: -2px;
   border: 0;
-  border-bottom: 4px solid transparent;
+  border-bottom: 3px solid transparent;
   background: transparent;
   color: var(--muted);
   font: inherit;
+  font-family: var(--font-heading);
   font-weight: 600;
   cursor: pointer;
 }
@@ -1336,12 +1494,12 @@ html.hc .row-link {
 }
 
 .tab[aria-selected="true"] {
-  border-bottom-color: var(--teal);
+  border-bottom-color: var(--primary);
   color: var(--heading);
 }
 
 .msg.is-unread {
-  border-left: 6px solid var(--teal);
+  border-left: 4px solid var(--primary);
 }
 
 .msg.is-unread .row-link__title {
@@ -1353,7 +1511,7 @@ html.hc .row-link {
   align-items: center;
   gap: 0.35rem;
   margin-right: 0.4rem;
-  color: var(--teal);
+  color: var(--primary);
   font-size: 0.85rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -1373,7 +1531,7 @@ html.hc .row-link {
 
 .empty {
   padding: 1.25rem;
-  border: 2px dashed var(--border);
+  border: 1px dashed var(--input-border);
   border-radius: var(--radius-card);
   color: var(--muted);
   text-align: center;
@@ -1408,9 +1566,9 @@ td {
 }
 
 thead th {
-  background: var(--teal-soft);
+  background: #f0f0f6;
   color: var(--heading);
-  border-bottom: 2px solid var(--teal);
+  border-bottom: 2px solid var(--navy);
 }
 
 tbody th {
@@ -1456,11 +1614,11 @@ html.hc tr.is-flagged th {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background: var(--teal-soft);
-  color: var(--teal);
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
 }
 
 .refills {
@@ -1489,14 +1647,14 @@ html.hc tr.is-flagged th {
   min-height: 15rem;
   padding: 1rem;
   border-radius: var(--radius-card);
-  background: #12355b;
+  background: #131d55;
   color: #ffffff;
   text-align: center;
 }
 
 .tile--self {
   min-height: 10rem;
-  background: #2a3f55;
+  background: #2e3769;
 }
 
 .tile--preview {
@@ -1511,8 +1669,8 @@ html.hc tr.is-flagged th {
   width: 5.5rem;
   height: 5.5rem;
   border-radius: 50%;
-  background: #e4f3f5;
-  color: #12355b;
+  background: #e8ebff;
+  color: #131d55;
   font-size: 1.8rem;
   font-weight: 700;
 }
@@ -1549,8 +1707,8 @@ html.hc tr.is-flagged th {
 }
 
 .btn[aria-pressed="true"] {
-  background: #1d2b3a;
-  border-color: #1d2b3a;
+  background: var(--navy);
+  border-color: var(--navy);
   color: #ffffff;
 }
 
@@ -1612,8 +1770,8 @@ html.hc .meter__bar.is-on {
 .spinner {
   width: 3rem;
   height: 3rem;
-  border: 6px solid var(--teal-soft);
-  border-top-color: var(--teal);
+  border: 6px solid var(--primary-soft);
+  border-top-color: var(--primary);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   flex: none;
@@ -1633,17 +1791,17 @@ html.hc .spinner {
   align-items: flex-start;
   justify-content: center;
   padding: 8rem 1rem 1rem;
-  background: rgba(18, 30, 45, 0.55);
+  background: rgba(19, 29, 85, 0.55);
 }
 
 .dialog {
   width: 100%;
   max-width: 28rem;
   padding: 1.5rem;
-  border: 2px solid var(--heading);
+  border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 40px rgba(19, 29, 85, 0.3);
   animation: pop-in 0.25s ease-out;
 }
 
@@ -1676,24 +1834,30 @@ html.hc .spinner {
 /* ---------- Practice Guide panel ---------- */
 .guide {
   padding: 1.25rem;
-  border: 2px solid var(--guide);
+  border: 1px solid var(--guide-line);
+  border-top: 4px solid var(--guide);
   border-radius: var(--radius-card);
   background: var(--guide-soft);
   box-shadow: var(--shadow);
 }
 
 .guide__title {
+  font-family: var(--font-heading);
   display: flex;
   align-items: center;
   gap: 0.5rem;
   color: var(--guide);
-  font-size: 1.25rem;
+  font-size: 1.1rem;
+}
+
+.guide {
+  font-size: 0.95rem;
 }
 
 .guide__section + .guide__section {
   margin-top: 1.25rem;
   padding-top: 1.25rem;
-  border-top: 1px solid #d9d0f5;
+  border-top: 1px solid var(--guide-line);
 }
 
 html.hc .guide__section + .guide__section {
@@ -1714,7 +1878,7 @@ html.hc .guide__section + .guide__section {
   height: 0.7rem;
   margin: 0.25rem 0 0.75rem;
   border-radius: 999px;
-  background: #ddd5f7;
+  background: var(--guide-line);
   overflow: hidden;
 }
 
@@ -1792,10 +1956,11 @@ html.hc .progress {
   gap: 0.6rem;
   padding: 0.9rem 1.1rem;
   border-radius: var(--radius-card);
-  border: 2px solid var(--guide);
+  border: 1px solid var(--guide-line);
+  border-left: 4px solid var(--guide);
   background: var(--surface);
   color: var(--text);
-  box-shadow: 0 8px 28px rgba(18, 53, 91, 0.25);
+  box-shadow: 0 8px 28px rgba(19, 29, 85, 0.25);
   font-weight: 600;
   animation: slide-up 0.3s ease-out;
 }
@@ -1804,6 +1969,97 @@ html.hc .progress {
   color: var(--guide);
   width: 1.5em;
   height: 1.5em;
+}
+
+/* ---------- Clinic header strip (like Cortico's location header) ---------- */
+.clinic-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.clinic-header__inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+}
+
+.clinic-header__name {
+  margin: 0;
+  color: var(--heading);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.clinic-header__address {
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.clinic-info,
+.site-footer {
+  font-size: 0.92rem;
+}
+
+/* ---------- Footer: clinic contact details, then navy bar ---------- */
+.clinic-info {
+  background: #f0f0f6;
+  border-top: 1px solid var(--border);
+}
+
+html.hc .clinic-info {
+  background: #ffffff;
+  border-top: 2px solid #000000;
+}
+
+.clinic-info__inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem 2rem;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.clinic-info h2 {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.clinic-info p {
+  margin: 0;
+}
+
+.site-footer {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer__name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.site-footer__note {
+  color: var(--navy-muted);
+  font-size: 0.9rem;
 }
 
 /* ---------- Motion ---------- */
@@ -1846,8 +2102,8 @@ html.hc .progress {
   }
 
   .spinner {
-    border-top-color: var(--teal);
-    border-right-color: var(--teal);
+    border-top-color: var(--primary);
+    border-right-color: var(--primary);
   }
 }
 
@@ -1907,16 +2163,271 @@ html.hc .progress {
   }
 
   .practice-bar,
-  .app-header {
+  .app-header,
+  .clinic-header__inner,
+  .clinic-info__inner,
+  .site-footer__inner {
     padding-left: 1rem;
     padding-right: 1rem;
   }
 
   h1 {
-    font-size: 1.5rem;
+    font-size: 1.45rem;
   }
 
   .card {
     padding: 1.15rem;
+  }
+
+  /* Menu becomes a scrolling tab strip; the active tab is underlined */
+  .side-nav {
+    border-radius: var(--radius-control);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .side-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+    padding: 0.5rem 0.9rem;
+  }
+
+  .nav-link[aria-current] {
+    border-bottom-color: var(--primary);
+  }
+}
+
+/* ---------- Phones (up to 600px wide) ---------- */
+@media (max-width: 600px) {
+  /* Practice bar: label on one line, tools in a tidy row underneath */
+  .practice-bar {
+    gap: 0.35rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .practice-bar__tools {
+    gap: 0.35rem;
+  }
+
+  .size-group__label {
+    margin-right: 0;
+  }
+
+  .tool-button {
+    min-height: 34px;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  /* Header: logo and the log out button stay on one line */
+  .app-header {
+    flex-wrap: nowrap;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .brand {
+    min-width: 0;
+    gap: 0.55rem;
+  }
+
+  .brand__mark {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .user-area__name,
+  .user-area .avatar {
+    display: none;
+  }
+
+  .brand__name {
+    white-space: nowrap;
+  }
+
+  .user-area .btn {
+    white-space: nowrap;
+    min-height: 38px;
+    padding: 0.3rem 0.75rem;
+  }
+
+  .clinic-header__inner {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .clinic-header__name {
+    font-size: 1rem;
+  }
+
+  .clinic-header__address {
+    font-size: 0.82rem;
+  }
+
+  .layout,
+  .layout.no-nav {
+    padding: 0.75rem;
+    gap: 0.85rem;
+  }
+
+  /* Full-width strip for the menu */
+  .side-nav {
+    margin: -0.75rem -0.75rem 0;
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+
+  h1 {
+    font-size: 1.3rem;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+  }
+
+  .card {
+    padding: 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .banner {
+    padding: 1rem 1.1rem;
+  }
+
+  .banner .btn {
+    width: 100%;
+  }
+
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .home-card {
+    padding: 0.85rem 1rem;
+  }
+
+  /* Buttons in a form fill the width so they're easy to tap */
+  .btn-row {
+    gap: 0.5rem;
+  }
+
+  .btn-row .btn:not(.btn--plain) {
+    flex: 1 1 auto;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  input:not([type]),
+  select,
+  textarea {
+    max-width: none;
+    font-size: max(16px, 1rem); /* stops iPhones zooming in on tap */
+  }
+
+  .choices--slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+
+  .summary dd {
+    margin-bottom: 0.6rem;
+  }
+
+  .appt {
+    gap: 0.75rem;
+  }
+
+  .appt .btn {
+    width: 100%;
+  }
+
+  .row-link {
+    padding: 0.9rem 1rem;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 0.5rem 0.5rem;
+  }
+
+  .tile {
+    min-height: 11rem;
+  }
+
+  .dialog-backdrop {
+    align-items: flex-end;
+    padding: 0.75rem;
+  }
+
+  .clinic-info__inner,
+  .site-footer__inner {
+    padding-top: 1.1rem;
+    padding-bottom: 1.1rem;
+  }
+
+  .toast-region {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    max-width: none;
+  }
+}
+
+/* ---------- Big screens: projectors and TVs (1800px and wider) ----------
+   Seen from across a room, so everything scales up a step and the
+   page uses more of the width. Text size buttons still work on top. */
+@media (min-width: 1800px) {
+  :root {
+    --page-max: 1760px;
+  }
+
+  html {
+    font-size: 118.75%;
+  }
+
+  html.text-large {
+    font-size: 131.25%;
+  }
+
+  html.text-xlarge {
+    font-size: 150%;
+  }
+
+  .layout {
+    grid-template-columns: 280px minmax(0, 1fr) 380px;
+    gap: 2rem;
+  }
+
+  .layout.no-nav {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+}
+
+@media (min-width: 2500px) {
+  :root {
+    --page-max: 2400px;
+  }
+
+  html {
+    font-size: 150%;
+  }
+
+  html.text-large {
+    font-size: 168.75%;
+  }
+
+  html.text-xlarge {
+    font-size: 187.5%;
   }
 }
