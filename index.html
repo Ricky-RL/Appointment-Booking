@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice Health - Practice Patient Portal</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Skip button: a button (not an #main link) so it never fights the #/ page routes -->
+  <button type="button" class="skip-button" id="skip-button">Skip to main content</button>
+
+  <!-- Practice bar: always visible reminder plus display settings -->
+  <div class="practice-bar" role="region" aria-label="Practice tools">
+    <p class="practice-bar__label">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"/></svg>
+      <span><strong>PRACTICE ONLY</strong> - nothing here is real</span>
+    </p>
+    <div class="practice-bar__tools">
+      <div class="size-group" role="group" aria-labelledby="size-label">
+        <span id="size-label" class="size-group__label">Text size:</span>
+        <button type="button" class="tool-button" data-size="normal" aria-pressed="true">Normal</button>
+        <button type="button" class="tool-button" data-size="large" aria-pressed="false">Large</button>
+        <button type="button" class="tool-button" data-size="xlarge" aria-pressed="false">Extra large</button>
+      </div>
+      <button type="button" class="tool-button" id="contrast-button" aria-pressed="false">High contrast</button>
+      <button type="button" class="tool-button tool-button--reset" id="reset-button">Start over</button>
+    </div>
+  </div>
+
+  <!-- App header: logo on the left, signed-in user on the right -->
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">Practice Health</span>
+        <span class="brand__sub">Patient Portal</span>
+      </span>
+    </div>
+    <div class="user-area" id="user-area"></div>
+  </header>
+
+  <!-- Three columns: menu, main content, practice guide -->
+  <div class="layout" id="layout">
+    <nav class="side-nav" id="side-nav" aria-label="Main menu" hidden></nav>
+    <main class="main" id="main" tabindex="-1"></main>
+    <aside class="guide" id="guide" aria-labelledby="guide-title"></aside>
+  </div>
+
+  <!-- Pop-up messages are announced to screen readers from here -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <p class="noscript">This practice portal needs JavaScript turned on.</p>
+  </noscript>
+</body>
+</html>
